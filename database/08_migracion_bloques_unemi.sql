@@ -4,6 +4,7 @@
 -- A, B y C ya existen y se dejan como están. No cambia el modelo de datos.
 -- Para deshacer: DELETE FROM bloque WHERE codigo IN (...) AND no tenga ubicaciones.
 -- =====================================================================
+SET search_path TO sgim, public;
 INSERT INTO bloque (id_sede, codigo, nombre, pisos)
 SELECT s.id_sede, b.codigo, b.nombre, 1
   FROM (SELECT id_sede FROM sede ORDER BY id_sede LIMIT 1) s
